@@ -1,0 +1,12 @@
+name = "list-products"
+description = "List Stripe products and their prices."
+
+prompt = """
+List Stripe products using the st_list_products tool, then fetch prices for each using st_list_prices.
+Limit: {{limit}}. Active filter: {{active}}.
+Format as a table with product ID, name, status, and associated prices.
+"""
+
+[parameters]
+limit = { type = "number", description = "Maximum products to return (default: 20)", default = 20 }
+active = { type = "string", description = "Filter by active status: true or false (optional)", default = "" }

@@ -1,0 +1,46 @@
+{
+  "name": "oido-stripe",
+  "version": "1.0.0",
+  "description": "Control Stripe via MCP: manage customers, payments, products, prices, subscriptions, invoices, and refunds.",
+  "runtime": "make build",
+  "mcpServers": {
+    "oido-stripe": {
+      "command": "${extensionPath}/oido-stripe-mcp",
+      "args": [],
+      "env": {
+        "STRIPE_API_KEY": "${STRIPE_API_KEY}",
+        "STRIPE_ALLOW_CREATE": "${STRIPE_ALLOW_CREATE}",
+        "STRIPE_ALLOW_REFUND": "${STRIPE_ALLOW_REFUND}",
+        "STRIPE_ALLOW_CANCEL": "${STRIPE_ALLOW_CANCEL}"
+      }
+    }
+  },
+  "contextFileName": "OIDO.md",
+  "excludeTools": [],
+  "settings": [
+    {
+      "name": "STRIPE_API_KEY",
+      "description": "Stripe secret API key (sk_test_... or sk_live_...)",
+      "defaultValue": "",
+      "type": "string"
+    },
+    {
+      "name": "STRIPE_ALLOW_CREATE",
+      "description": "Allow creating resources (customers, payment intents, products, prices)",
+      "defaultValue": "false",
+      "type": "bool"
+    },
+    {
+      "name": "STRIPE_ALLOW_REFUND",
+      "description": "Allow creating refunds",
+      "defaultValue": "false",
+      "type": "bool"
+    },
+    {
+      "name": "STRIPE_ALLOW_CANCEL",
+      "description": "Allow canceling subscriptions",
+      "defaultValue": "false",
+      "type": "bool"
+    }
+  ]
+}

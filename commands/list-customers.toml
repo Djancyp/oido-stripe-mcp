@@ -1,0 +1,12 @@
+name = "list-customers"
+description = "List Stripe customers, optionally filtered by email."
+
+prompt = """
+List Stripe customers using the st_list_customers tool.
+Limit: {{limit}}. Email filter: {{email}}.
+Format results as a table with ID, email, name, and created date.
+"""
+
+[parameters]
+limit = { type = "number", description = "Maximum customers to return (default: 20)", default = 20 }
+email = { type = "string", description = "Filter by email address (optional)", default = "" }

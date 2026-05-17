@@ -1,0 +1,9 @@
+name = "get-balance"
+description = "Get Stripe account balance (available and pending amounts)."
+
+prompt = """
+Fetch the current Stripe account balance using the st_get_balance tool.
+Show available and pending amounts grouped by currency.
+"""
+
+[parameters]

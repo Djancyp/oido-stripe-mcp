@@ -1,0 +1,13 @@
+name = "list-subscriptions"
+description = "List Stripe subscriptions, optionally filtered by customer or status."
+
+prompt = """
+List Stripe subscriptions using the st_list_subscriptions tool.
+Limit: {{limit}}. Customer: {{customer}}. Status filter: {{status}}.
+Format results as a table with ID, customer, status, and created date.
+"""
+
+[parameters]
+limit = { type = "number", description = "Maximum subscriptions to return (default: 20)", default = 20 }
+customer = { type = "string", description = "Filter by customer ID (optional)", default = "" }
+status = { type = "string", description = "Filter by status: active, canceled, past_due, trialing, unpaid, incomplete (optional)", default = "" }

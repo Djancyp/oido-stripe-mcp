@@ -1,0 +1,13 @@
+name = "create-refund"
+description = "Create a refund for a Stripe payment intent. Requires STRIPE_ALLOW_REFUND=true."
+
+prompt = """
+Create a refund for payment intent {{payment_intent}} using the st_create_refund tool.
+Amount: {{amount}} (0 = full refund). Reason: {{reason}}.
+Confirm the refund ID and status after creation.
+"""
+
+[parameters]
+payment_intent = { type = "string", description = "Payment Intent ID to refund (pi_...)", required = true }
+amount = { type = "number", description = "Amount to refund in smallest currency unit (0 for full refund)", default = 0 }
+reason = { type = "string", description = "Reason: duplicate, fraudulent, or requested_by_customer", default = "requested_by_customer" }
