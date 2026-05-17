@@ -20,7 +20,7 @@
   "settings": [
     {
       "name": "STRIPE_API_KEY",
-      "description": "Stripe secret API key (sk_test_... or sk_live_...)",
+      "description": "Stripe API key. Use a Restricted Key (rk_test_... / rk_live_...) with only the permissions you need, or a Secret Key (sk_test_... / sk_live_...) for full access. Never use a Publishable Key (pk_...).",
       "defaultValue": "",
       "type": "string"
     },

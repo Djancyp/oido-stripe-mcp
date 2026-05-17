@@ -124,7 +124,7 @@ Create a refund for a payment intent. Requires `STRIPE_ALLOW_REFUND=true`.
 
 - **Read-only by default**: only list/get operations work without extra config
 - **Write permissions**: set env vars to enable mutating operations
-- **API key modes**: use `sk_test_...` for test mode, `sk_live_...` for production
+- **Prefer Restricted Keys**: `rk_test_...` / `rk_live_...` limit permissions to only what's needed; Secret Keys (`sk_...`) grant full access
 - **Amounts**: always in smallest currency unit (cents for USD, pence for GBP, etc.)
 
 ## Environment Variables
